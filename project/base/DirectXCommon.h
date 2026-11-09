@@ -63,6 +63,9 @@ public: // メンバ関数
 	// ===== テクスチャファイルの読み込み =====
 	static DirectX::ScratchImage LoadTexture(const std::string& filePath);
 
+	// 最大SRV数
+	static const uint32_t kMaxSRVCount;
+
 private:
 	// ===== デバイスの初期化 =====
 	void DeviceInitialize();
