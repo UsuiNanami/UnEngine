@@ -1,52 +1,47 @@
 #include "DebugCamera.h"
-#include <dinput.h>
+#include "input/Input.h"
 
-extern BYTE key[256];
-extern BYTE keyPre[256];
-bool IsPressKey(uint8_t keyCode);
-bool IsTriggerKey(uint8_t keyCode);
-
-//====================================
-// 初期化処理
-//====================================
-void DebugCamera::Initialize(IDirectInputDevice8* mouse) {
-	mouseDevice_ = mouse;
+// ====================================================
+// 初期化
+// ====================================================
+void DebugCamera::Initialize(Input* input) {
+	// 入力を記録
+	input_ = input;
+	mouseDevice_ = input_->GetMouseDevice();
 	// 累積回転行列を単位行列で初期化
 	matRot_ = MyMath::Identity();
 }
 
-
-//====================================
-// 更新処理
-//====================================
+// ====================================================
+// 更新
+// ====================================================
 void DebugCamera::Update() {
-
 	const float moveSpeed = moveSpeed_;
 	const float rotateSpeed = rotateSpeed_;
 
-	//  --- 入力によるカメラ移動・回転 ---
+	// --- 入力によるカメラ移動・回転 ---
 	Vector3 move = { 0.0f, 0.0f, 0.0f };
 	// 前後移動
-	if (IsPressKey(DIK_W)) { move.z += moveSpeed; }
-	if (IsPressKey(DIK_S)) { move.z -= moveSpeed; }
+	if (input_->PushKey(DIK_W)) { move.z += moveSpeed; }
+	if (input_->PushKey(DIK_S)) { move.z -= moveSpeed; }
 	// 左右移動
-	if (IsPressKey(DIK_A)) { move.x -= moveSpeed; }
-	if (IsPressKey(DIK_D)) { move.x += moveSpeed; }
+	if (input_->PushKey(DIK_A)) { move.x -= moveSpeed; }
+	if (input_->PushKey(DIK_D)) { move.x += moveSpeed; }
 	// 上下移動
-	if (IsPressKey(DIK_UP)) { move.y += moveSpeed; }
-	if (IsPressKey(DIK_DOWN)) { move.y -= moveSpeed; }
+	if (input_->PushKey(DIK_UP)) { move.y += moveSpeed; }
+	if (input_->PushKey(DIK_DOWN)) { move.y -= moveSpeed; }
 
 	// 移動量を現在の回転行列(matRot_)で変換して平行移動量を足す
 	move = MyMath::Transform(move, matRot_);
 	pivot_ = MyMath::Add(pivot_, move);
 
-	// 回転 pivot_
+	// 回転(マウス)
 	DIMOUSESTATE mouseState{};
 	if (mouseDevice_) {
 		mouseDevice_->GetDeviceState(sizeof(mouseState), &mouseState);
 	}
 
-	// 右クリックドラッグ中
+	// 左クリックドラッグ中
 	if (mouseState.rgbButtons[0]) {
 		// 今回の回転角度を計算
 		float rotX = mouseState.lY * rotateSpeed; // マウス上下移動でX軸回転
@@ -59,7 +54,6 @@ void DebugCamera::Update() {
 		// 累積の回転行列を合成 ( matRot_ = matRotDelta * matRot_ )
 		matRot_ = MyMath::Multiply(matRotDelta, matRot_);
 	}
-
 
 	// --- ビュー行列の更新 ---
 	// カメラまでの距離

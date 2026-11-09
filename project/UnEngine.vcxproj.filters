@@ -36,50 +36,68 @@
     <ClCompile Include="main.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="base\D3DResourceLeakChecker.cpp">
+    <ClCompile Include="Base\D3DResourceLeakChecker.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="base\DirectXCommon.cpp">
+    <ClCompile Include="Base\DirectXCommon.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="base\Logger.cpp">
+    <ClCompile Include="Base\Logger.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="base\WinApp.cpp">
+    <ClCompile Include="Base\WinApp.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="base\StringUtility.cpp">
+    <ClCompile Include="Base\StringUtility.cpp">
       <Filter>base</Filter>
     </ClCompile>
-    <ClCompile Include="camera\DebugCamera.cpp">
+    <ClCompile Include="Camera\DebugCamera.cpp">
       <Filter>camera</Filter>
     </ClCompile>
-    <ClCompile Include="input\Input.cpp">
+    <ClCompile Include="Input\Input.cpp">
       <Filter>input</Filter>
     </ClCompile>
-    <ClCompile Include="math\MyMath.cpp">
+    <ClCompile Include="Math\MyMath.cpp">
       <Filter>math</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui_widgets.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="2d\SpriteCommon.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui_tables.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="2d\Sprite.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui_impl_win32.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="Base\TextureManager.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui_impl_dx12.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="3d\Object3d.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui_draw.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="3d\Model.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui_demo.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="3d\ModelCommon.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="externals\imgui\imgui.cpp">
-      <Filter>externals</Filter>
+    <ClCompile Include="3d\ModelManager.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Particle\ParticleManager.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Particle\ParticleEmitter.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera\Camera.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Base\SrvManager.cpp">
+      <Filter>base</Filter>
+    </ClCompile>
+    <ClCompile Include="Base\ImGuiManager.cpp">
+      <Filter>base</Filter>
+    </ClCompile>
+    <ClCompile Include="3d\Object3dCommon.cpp">
+      <Filter>base</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -91,53 +109,68 @@
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="base\WinApp.h">
+    <ClInclude Include="Base\WinApp.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="base\StringUtility.h">
+    <ClInclude Include="Base\StringUtility.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="base\Logger.h">
+    <ClInclude Include="Base\Logger.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="base\D3DResourceLeakChecker.h">
+    <ClInclude Include="Base\D3DResourceLeakChecker.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="base\DirectXCommon.h">
+    <ClInclude Include="Base\DirectXCommon.h">
       <Filter>base</Filter>
     </ClInclude>
-    <ClInclude Include="camera\DebugCamera.h">
+    <ClInclude Include="Camera\DebugCamera.h">
       <Filter>camera</Filter>
     </ClInclude>
-    <ClInclude Include="input\Input.h">
+    <ClInclude Include="Input\Input.h">
       <Filter>input</Filter>
     </ClInclude>
-    <ClInclude Include="math\MyMath.h">
+    <ClInclude Include="Math\MyMath.h">
       <Filter>math</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imstb_truetype.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="2d\SpriteCommon.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imconfig.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="2d\Sprite.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imgui.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="Base\TextureManager.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imgui_impl_dx12.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="3d\Object3dCommon.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imgui_impl_win32.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="3d\Object3d.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imgui_internal.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="3d\Model.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imstb_rectpack.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="3d\ModelCommon.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="externals\imgui\imstb_textedit.h">
-      <Filter>externals</Filter>
+    <ClInclude Include="3d\ModelManager.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Particle\ParticleManager.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Particle\ParticleEmitter.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera\Camera.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Base\SrvManager.h">
+      <Filter>base</Filter>
+    </ClInclude>
+    <ClInclude Include="Base\ImGuiManager.h">
+      <Filter>base</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -155,6 +188,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="externals\imgui\LICENSE.txt" />
+    <Text Include="Externals\imgui\LICENSE.txt" />
   </ItemGroup>
 </Project>

@@ -1,11 +1,10 @@
 #include "StringUtility.h"
-#include <windows.h> 
+#include <windows.h>
 
-namespace StringUtility
-{
-	// ==================================
-	// string->wstring 文字コード変換の関数
-	// ==================================
+namespace StringUtility {
+	// ====================================================
+	// stringをwstringに変換する
+	// ====================================================
 	std::wstring ConvertString(const std::string& str) {
 		if (str.empty()) {
 			return std::wstring();
@@ -20,9 +19,9 @@ namespace StringUtility
 		return result;
 	}
 
-	// ==================================　
-    // wstring->string 文字コード変換の関数
-    // ================================== 
+	// ====================================================
+	// wstringをstringに変換する
+	// ====================================================
 	std::string ConvertString(const std::wstring& str) {
 		if (str.empty()) {
 			return std::string();

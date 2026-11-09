@@ -1,8 +1,11 @@
 #include "Logger.h"
-#include <windows.h> 
+#include <windows.h>
 
 namespace Logger {
-    void Log(const std::string& message) {
-        OutputDebugStringA(message.c_str());
-    }
+	// ====================================================
+	// ログを出力する
+	// ====================================================
+	void Log(const std::string& message) {
+		OutputDebugStringA(message.c_str());
+	}
 }

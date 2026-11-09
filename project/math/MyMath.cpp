@@ -3,17 +3,23 @@
 #include <assert.h>
 #include <cmath>
 
-// 正規化 
+
+#pragma region 正規化
+// ====================================================
+// ベクトルの正規化
+// ====================================================
 Vector3 MyMath::Normalize(const Vector3& v) {
 	float len = std::sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
 	assert(len != 0.0f);
 	return { v.x / len, v.y / len, v.z / len };
 }
+#pragma endregion
 
 
-// ============================================
-// 球の表示 
-// ============================================
+#pragma region 球・グリッドの表示
+// ====================================================
+// 球の表示
+// ====================================================
 void DrawSphere(const Sphere& sphere, const Matrix4x4& viewProjectionMatrix, const Matrix4x4& viewportMatrix, uint32_t color) {
 	const uint32_t kSubdivision = 16;                                       // 球の分割数
 	const float kLonEvery = 2.0f * static_cast<float>(M_PI) / kSubdivision; // 経度の1セグメントあたりの角度
@@ -42,23 +48,22 @@ void DrawSphere(const Sphere& sphere, const Matrix4x4& viewProjectionMatrix, con
 				sphere.center.x + sphere.radius * std::cos(lat) * std::cos(nextLon), sphere.center.y + sphere.radius * std::sin(lat),
 				sphere.center.z + sphere.radius * std::cos(lat) * std::sin(nextLon) };
 
-
 			// スクリーン座標系まで変換する
 			Vector3 aScreen = MyMath::Transform(MyMath::Transform(a, viewProjectionMatrix), viewportMatrix);
 			Vector3 bScreen = MyMath::Transform(MyMath::Transform(b, viewProjectionMatrix), viewportMatrix);
 			Vector3 cScreen = MyMath::Transform(MyMath::Transform(c, viewProjectionMatrix), viewportMatrix);
 
-			// a から b への線（縦方向の線）
+			// a から b への線(縦方向の線)
 			//Novice::DrawLine(int(aScreen.x), int(aScreen.y), int(bScreen.x), int(bScreen.y), color);
-			// a から c への線（横方向の線）
+			// a から c への線(横方向の線)
 			//Novice::DrawLine(int(aScreen.x), int(aScreen.y), int(cScreen.x), int(cScreen.y), color);
 		}
 	}
 }
 
-// ============================================
-// 球の頂点データの作成   
-// ============================================ 
+// ====================================================
+// 球の頂点データの作成
+// ====================================================
 void CreateSphereVertices(const Sphere& sphere, VertexData* vertexData, uint32_t kSubdivision) {
 	const float kLonEvery = 2.0f * static_cast<float>(M_PI) / static_cast<float>(kSubdivision); // 経度の1セグメントあたりの角度
 	const float kLatEvery = static_cast<float>(M_PI) / static_cast<float>(kSubdivision);        // 緯度の1セグメントあたりの角度
@@ -70,11 +75,11 @@ void CreateSphereVertices(const Sphere& sphere, VertexData* vertexData, uint32_t
 			// 現在の経度 lon と、次のステップの経度 nextLon を計算
 			float lon = static_cast<float>(lonIndex) * kLonEvery;
 
-			// 球の表面上の点を計算する 
+			// 球の表面上の点を計算する
 			Vector3 position = {
-			sphere.center.x + sphere.radius * std::cos(lat) * std::cos(lon),
-			sphere.center.y + sphere.radius * std::sin(lat),
-			sphere.center.z + sphere.radius * std::cos(lat) * std::sin(lon)
+				sphere.center.x + sphere.radius * std::cos(lat) * std::cos(lon),
+				sphere.center.y + sphere.radius * std::sin(lat),
+				sphere.center.z + sphere.radius * std::cos(lat) * std::sin(lon)
 			};
 
 			// テクスチャのUV座標を計算
@@ -85,7 +90,7 @@ void CreateSphereVertices(const Sphere& sphere, VertexData* vertexData, uint32_t
 			uint32_t vertexIndex = latIndex * (kSubdivision + 1) + lonIndex;
 
 			// 頂点データの設定
-			vertexData[vertexIndex].position = { 
+			vertexData[vertexIndex].position = {
 				position.x,
 				position.y,
 				position.z,
@@ -104,20 +109,16 @@ void CreateSphereVertices(const Sphere& sphere, VertexData* vertexData, uint32_t
 			};
 		}
 	}
-
 }
 
-
-
-// ============================================
+// ====================================================
 // 球のインデックスデータの作成
-// ============================================
+// ====================================================
 void CreateSphereIndices(uint32_t* indexData, uint32_t kSubdivision) {
 	uint32_t index = 0;
 
 	for (uint32_t latIndex = 0; latIndex < kSubdivision; ++latIndex) {
 		for (uint32_t lonIndex = 0; lonIndex < kSubdivision; ++lonIndex) {
-
 			// 四角形の4頂点
 			uint32_t leftTop = latIndex * (kSubdivision + 1) + lonIndex;
 			uint32_t leftBottom = (latIndex + 1) * (kSubdivision + 1) + lonIndex;
@@ -137,11 +138,9 @@ void CreateSphereIndices(uint32_t* indexData, uint32_t kSubdivision) {
 	}
 }
 
-
-
-// ============================================
+// ====================================================
 // グリッドの表示
-// ============================================
+// ====================================================
 void DrawGrid(const Matrix4x4& viewProjectionMatrix, const Matrix4x4& viewportMatrix) {
 	const float kGridHalfWidth = 2.0f;                                      // Gridの半分の幅
 	const uint32_t kSubdivision = 10;                                       // 分割数
@@ -187,12 +186,13 @@ void DrawGrid(const Matrix4x4& viewProjectionMatrix, const Matrix4x4& viewportMa
 		//Novice::DrawLine(int(startScreen.x), int(startScreen.y), int(endScreen.x), int(endScreen.y), color);
 	}
 }
+#pragma endregion
 
 
-// ============================================
-// 行列演算
-// ============================================
-// 行列の加法
+#pragma region 行列演算
+// ====================================================
+// 加法(行列)
+// ====================================================
 Matrix4x4 MyMath::Add(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result;
 	for (int i = 0; i < 4; ++i) {     // 行
@@ -203,7 +203,9 @@ Matrix4x4 MyMath::Add(const Matrix4x4& m1, const Matrix4x4& m2) {
 	return result;
 }
 
-// 行列の減法
+// ====================================================
+// 減法(行列)
+// ====================================================
 Matrix4x4 MyMath::Subtract(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result;
 	for (int i = 0; i < 4; ++i) {     // 行
@@ -214,7 +216,9 @@ Matrix4x4 MyMath::Subtract(const Matrix4x4& m1, const Matrix4x4& m2) {
 	return result;
 }
 
+// ====================================================
 // 行列の積
+// ====================================================
 Matrix4x4 MyMath::Multiply(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result;
 	for (int i = 0; i < 4; ++i) {     // 行
@@ -228,11 +232,16 @@ Matrix4x4 MyMath::Multiply(const Matrix4x4& m1, const Matrix4x4& m2) {
 	return result;
 }
 
-// 逆行列
+// ====================================================
+// 3x3行列の行列式(逆行列の計算に使う)
+// ====================================================
 float Determinant3x3(float a11, float a12, float a13, float a21, float a22, float a23, float a31, float a32, float a33) {
 	return a11 * a22 * a33 + a12 * a23 * a31 + a13 * a21 * a32 - a13 * a22 * a31 - a12 * a21 * a33 - a11 * a23 * a32;
 }
 
+// ====================================================
+// 逆行列
+// ====================================================
 Matrix4x4 MyMath::Inverse(const Matrix4x4& m) {
 	float det = m.m[0][0] * Determinant3x3(m.m[1][1], m.m[1][2], m.m[1][3], m.m[2][1], m.m[2][2], m.m[2][3], m.m[3][1], m.m[3][2], m.m[3][3]) -
 		m.m[0][1] * Determinant3x3(m.m[1][0], m.m[1][2], m.m[1][3], m.m[2][0], m.m[2][2], m.m[2][3], m.m[3][0], m.m[3][2], m.m[3][3]) +
@@ -269,7 +278,9 @@ Matrix4x4 MyMath::Inverse(const Matrix4x4& m) {
 	return result;
 }
 
+// ====================================================
 // 転置行列
+// ====================================================
 Matrix4x4 MyMath::Transpose(const Matrix4x4& m) {
 	Matrix4x4 result;
 	for (int i = 0; i < 4; ++i) {     // 行
@@ -280,7 +291,9 @@ Matrix4x4 MyMath::Transpose(const Matrix4x4& m) {
 	return result;
 }
 
-// 単位行列の作成 
+// ====================================================
+// 単位行列の作成
+// ====================================================
 Matrix4x4 MyMath::Identity() {
 	Matrix4x4 result = {};
 	for (int i = 0; i < 4; ++i) {
@@ -288,11 +301,13 @@ Matrix4x4 MyMath::Identity() {
 	}
 	return result;
 }
+#pragma endregion
 
-// ============================================
-// 変換行列 
-// ============================================
+
+#pragma region 変換行列
+// ====================================================
 // 平行移動行列の作成
+// ====================================================
 Matrix4x4 MyMath::MakeTranslateMatrix(const Vector3& translate) {
 	Matrix4x4 result = Identity();
 	result.m[3][0] = translate.x;
@@ -301,7 +316,9 @@ Matrix4x4 MyMath::MakeTranslateMatrix(const Vector3& translate) {
 	return result;
 }
 
+// ====================================================
 // 拡大縮小行列の作成
+// ====================================================
 Matrix4x4 MyMath::MakeScaleMatrix(const Vector3& scale) {
 	Matrix4x4 result = {};
 	result.m[0][0] = scale.x;
@@ -311,10 +328,12 @@ Matrix4x4 MyMath::MakeScaleMatrix(const Vector3& scale) {
 	return result;
 }
 
+// ====================================================
 // 座標変換
+// ====================================================
 Vector3 MyMath::Transform(const Vector3& vector, const Matrix4x4& matrix) {
 	Vector3 result;
-	// (x, y, z, 1) として行列計算　
+	// (x, y, z, 1) として行列計算
 	result.x = vector.x * matrix.m[0][0] + vector.y * matrix.m[1][0] + vector.z * matrix.m[2][0] + 1.0f * matrix.m[3][0];
 	result.y = vector.x * matrix.m[0][1] + vector.y * matrix.m[1][1] + vector.z * matrix.m[2][1] + 1.0f * matrix.m[3][1];
 	result.z = vector.x * matrix.m[0][2] + vector.y * matrix.m[1][2] + vector.z * matrix.m[2][2] + 1.0f * matrix.m[3][2];
@@ -328,7 +347,9 @@ Vector3 MyMath::Transform(const Vector3& vector, const Matrix4x4& matrix) {
 	return result;
 }
 
+// ====================================================
 // X軸回転行列の作成
+// ====================================================
 Matrix4x4 MyMath::MakeRotateXMatrix(float radian) {
 	Matrix4x4 result = Identity();
 	float cosTheta = std::cos(radian);
@@ -340,7 +361,9 @@ Matrix4x4 MyMath::MakeRotateXMatrix(float radian) {
 	return result;
 }
 
+// ====================================================
 // Y軸回転行列の作成
+// ====================================================
 Matrix4x4 MyMath::MakeRotateYMatrix(float radian) {
 	Matrix4x4 result = Identity();
 	float cosTheta = std::cos(radian);
@@ -352,7 +375,9 @@ Matrix4x4 MyMath::MakeRotateYMatrix(float radian) {
 	return result;
 }
 
+// ====================================================
 // Z軸回転行列の作成
+// ====================================================
 Matrix4x4 MyMath::MakeRotateZMatrix(float radian) {
 	Matrix4x4 result = Identity();
 	float cosTheta = std::cos(radian);
@@ -363,11 +388,13 @@ Matrix4x4 MyMath::MakeRotateZMatrix(float radian) {
 	result.m[1][1] = cosTheta;
 	return result;
 }
+#pragma endregion
 
-// ============================================
-// アフィン変換
-// ============================================
-// アフィン変換行列の作成
+
+#pragma region アフィン変換
+// ====================================================
+// アフィン変換行列の作成(ワールド行列)
+// ====================================================
 Matrix4x4 MyMath::MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate) {
 	Matrix4x4 scaleMatrix = MakeScaleMatrix(scale);             // 拡大縮小行列 (S)
 	Matrix4x4 rotateXMatrix = MakeRotateXMatrix(rotate.x);      // 回転X行列 (Rx)
@@ -382,11 +409,13 @@ Matrix4x4 MyMath::MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, 
 	Matrix4x4 affineMatrix = Multiply(Multiply(scaleMatrix, rotateMatrix), translateMatrix);
 	return affineMatrix;
 }
+#pragma endregion
 
-// ============================================
-// 座標変換行列
-// ============================================
-// 透視投影行列の作成
+
+#pragma region 座標変換行列
+// ====================================================
+// 透視投影行列の作成(3D)
+// ====================================================
 Matrix4x4 MyMath::MakePerspectiveFovMatrix(float fovY, float aspectRatio, float nearClip, float farClip) {
 	Matrix4x4 result = {};
 	float f = 1.0f / std::tan(fovY / 2.0f);
@@ -398,7 +427,9 @@ Matrix4x4 MyMath::MakePerspectiveFovMatrix(float fovY, float aspectRatio, float 
 	return result;
 }
 
-// 正射影行列の作成
+// ====================================================
+// 正射影行列の作成(2D)
+// ====================================================
 Matrix4x4 MyMath::MakeOrthographicMatrix(float left, float top, float right, float bottom, float nearClip, float farClip) {
 	Matrix4x4 result = {};
 
@@ -412,7 +443,10 @@ Matrix4x4 MyMath::MakeOrthographicMatrix(float left, float top, float right, flo
 
 	return result;
 }
+
+// ====================================================
 // ビューポート変換行列の作成
+// ====================================================
 Matrix4x4 MyMath::MakeViewportMatrix(float left, float top, float width, float height, float minDepth, float maxDepth) {
 	Matrix4x4 result = {};
 
@@ -427,11 +461,13 @@ Matrix4x4 MyMath::MakeViewportMatrix(float left, float top, float width, float h
 
 	return result;
 }
+#pragma endregion
 
-// ============================================
-// クロス積
-// ============================================
-// クロス積
+
+#pragma region クロス積
+// ====================================================
+// クロス積(外積)
+// ====================================================
 Vector3 MyMath::Cross(const Vector3& v1, const Vector3& v2) {
 	Vector3 result;
 	// X成分
@@ -442,11 +478,13 @@ Vector3 MyMath::Cross(const Vector3& v1, const Vector3& v2) {
 	result.z = v1.x * v2.y - v1.y * v2.x;
 	return result;
 }
+#pragma endregion
 
-// ============================================
-// ドット積
-// ============================================ 
+
+#pragma region ドット積・ベクトル演算
+// ====================================================
 // 正射影ベクトル
+// ====================================================
 Vector3 MyMath::Project(const Vector3& v1, const Vector3& v2) {
 	float dot = v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;           // ドット積  (a・b = |a||b|cosθ)
 	float lengthSquared = v2.x * v2.x + v2.y * v2.y + v2.z * v2.z; // v2の長さの二乗 (||b||^2)
@@ -459,7 +497,9 @@ Vector3 MyMath::Project(const Vector3& v1, const Vector3& v2) {
 	return result;
 }
 
-// Add
+// ====================================================
+// 加法(ベクトル)
+// ====================================================
 Vector3 MyMath::Add(const Vector3& v1, const Vector3& v2) {
 	Vector3 result;
 	result.x = v1.x + v2.x;
@@ -468,7 +508,9 @@ Vector3 MyMath::Add(const Vector3& v1, const Vector3& v2) {
 	return result;
 }
 
-// Subtract
+// ====================================================
+// 減法(ベクトル)
+// ====================================================
 Vector3 MyMath::Subtract(const Vector3& v1, const Vector3& v2) {
 	Vector3 result;
 	result.x = v1.x - v2.x;
@@ -477,7 +519,9 @@ Vector3 MyMath::Subtract(const Vector3& v1, const Vector3& v2) {
 	return result;
 }
 
+// ====================================================
 // 点から線分への最近接点
+// ====================================================
 Vector3 MyMath::ClosestPoint(const Vector3& point, const Segment& segment) {
 	Vector3 segmentStart = segment.origin;                                                                                           // 線分の始点
 	Vector3 segmentEnd = { segment.origin.x + segment.diff.x, segment.origin.y + segment.diff.y, segment.origin.z + segment.diff.z };  // 線分の終点
@@ -500,14 +544,20 @@ Vector3 MyMath::ClosestPoint(const Vector3& point, const Segment& segment) {
 	closestPoint.z = segmentStart.z + t * segmentVector.z;
 	return closestPoint;
 }
+#pragma endregion
 
-// ============================================
-// 衝突判定
-// ============================================
+
+#pragma region 衝突判定
+// ====================================================
+// ベクトルの長さ
+// ====================================================
 float MyMath::Length(const Vector3& v) {
 	return std::sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
+// ====================================================
+// 球と球の衝突判定
+// ====================================================
 bool MyMath::IsCollision(const Sphere& s1, const Sphere& s2) {
 	// 2つの球の中心点間の距離を求める
 	float distance = MyMath::Length(MyMath::Subtract(s2.center, s1.center));
@@ -519,11 +569,16 @@ bool MyMath::IsCollision(const Sphere& s1, const Sphere& s2) {
 	return false; // 衝突していない
 }
 
-// 内積（ドット積）の計算
+// ====================================================
+// ドット積(内積)
+// ====================================================
 float MyMath::Dot(const Vector3& v1, const Vector3& v2) {
 	return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
 }
 
+// ====================================================
+// 球と平面の衝突判定
+// ====================================================
 bool MyMath::IsCollision(const Sphere& sphere, const Plane& plane) {
 	float t = MyMath::Dot(plane.normal, sphere.center) - plane.distance;
 
@@ -536,3 +591,4 @@ bool MyMath::IsCollision(const Sphere& sphere, const Plane& plane) {
 	}
 	return false;
 }
+#pragma endregion

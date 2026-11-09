@@ -7,9 +7,8 @@
 
 using Microsoft::WRL::ComPtr;
 
-// 入力クラス
-class Input
-{
+// 入力
+class Input {
 public:
 	// namespace省略
 	template <class T> using ComPtr = Microsoft::WRL::ComPtr<T>;
@@ -19,19 +18,19 @@ public: // メンバ関数
 	void Initialize(WinApp* winApp);
 	// 更新
 	void Update();
-	// 押されているか
+	// キーが押されているか
 	bool PushKey(BYTE keyNumber);
-	// 押した瞬間
+	// キーを押した瞬間か
 	bool TriggerKey(BYTE keyNumber);
 
 	// マウスの指定ボタンが押されているか
 	bool PushMouse(int buttonNumber);
 
-	// マウスデバイス用ゲッター
+	// マウスデバイスの取得
 	IDirectInputDevice8* GetMouseDevice() const { return mouseDevice.Get(); }
 
 private: // メンバ変数
-	// WindowsAPI
+	// WindowsAPIのポインタ
 	WinApp* winApp = nullptr;
 	// DirectInputのインスタンス
 	ComPtr<IDirectInput8> directInput = nullptr;
@@ -44,7 +43,6 @@ private: // メンバ変数
 	BYTE key[256] = {};
 	// 前フレームの全キーの状態
 	BYTE keyPre[256] = {};
-	// マウスの状態を保存する変数
+	// マウスの状態
 	DIMOUSESTATE mouseState = {};
-
 };

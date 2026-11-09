@@ -10,18 +10,16 @@
 #include <chrono>
 
 // DirectX基盤
-class DirectXCommon
-{
+class DirectXCommon {
 public: // メンバ関数
-	// ===== 初期化 =====
+	// 初期化
 	void Initialize(WinApp* winApp);
-
-	// ===== 描画前処理 =====
+	// 描画前処理
 	void PreDraw();
-	// ===== 描画後処理 =====
+	// 描画後処理
 	void PostDraw();
 
-	// ===== 外部からヒープやサイズを取得するためのゲッター =====
+	// getter(外部からヒープやサイズを取得する)
 	ID3D12Device* GetDevice() const { return device.Get(); }
 	ID3D12GraphicsCommandList* GetCommandList() const { return commandList.Get(); }
 
@@ -39,114 +37,122 @@ public: // メンバ関数
 	UINT GetDescriptorSizeSRV() const { return descriptorSizeSRV; }
 	UINT GetDescriptorSizeDSV() const { return descriptorSizeDSV; }
 
-	// ===== デスクリプタハンドルを取得する =====
+	// SRVのデスクリプタハンドルの取得
 	D3D12_CPU_DESCRIPTOR_HANDLE GetSRVCPUDescriptorHandle(UINT index) const;
 	D3D12_GPU_DESCRIPTOR_HANDLE GetSRVGPUDescriptorHandle(UINT index) const;
 
-	// ===== シェーダーのコンパイル =====
+	// シェーダーのコンパイル
 	Microsoft::WRL::ComPtr<IDxcBlob> CompileShader(
 		const std::wstring& filePath,
 		const wchar_t* profile);
 
-	// ===== バッファリソースの生成 =====
+	// バッファリソースの生成
 	Microsoft::WRL::ComPtr<ID3D12Resource> CreateBufferResource(size_t sizeInBytes);
 
-	// ===== テクスチャリソースの生成 =====
+	// テクスチャリソースの生成
 	Microsoft::WRL::ComPtr<ID3D12Resource> CreateTextureResource(const DirectX::TexMetadata& metadata);
 
-	// ===== テクスチャデータの転送 =====
+	// テクスチャデータの転送
 	[[nodiscard]]
 	ID3D12Resource* UploadTextureData(
 		ID3D12Resource* texture,
 		const DirectX::ScratchImage& mipImages);
 
-	// ===== テクスチャファイルの読み込み =====
+	// テクスチャファイルの読み込み
 	static DirectX::ScratchImage LoadTexture(const std::string& filePath);
 
-private:
+	// デスクリプタヒープの生成
+	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> CreateDescriptorHeap(
+		D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
+
+	// 最大SRV数
+	static const uint32_t kMaxSRVCount;
+
+	// スワップチェーンリソースの数を取得
+	size_t GetSwapChainResourcesNum() const { return swapChainResources.size(); }
+
+private: // メンバ関数・メンバ変数
 	// ===== デバイスの初期化 =====
 	void DeviceInitialize();
-	// --- DirectX12デバイス ---
+	// DirectX12デバイス
 	Microsoft::WRL::ComPtr<ID3D12Device> device;
-	// --- DXGIファクトリ ---
+	// DXGIファクトリ
 	Microsoft::WRL::ComPtr<IDXGIFactory7> dxgiFactory;
 
-	// ===== コマンド関連の初期化 ===== 
+	// ===== コマンド関連の初期化 =====
 	void InitializeCommand();
-	// --- コマンドアロケータ ---
+	// コマンドアロケータ
 	Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator;
-	// --- コマンドリスト ---
+	// コマンドリスト
 	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList;
-	// --- コマンドキュー ---
+	// コマンドキュー
 	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue;
 
 	// ===== スワップチェーンの生成 =====
 	void InitializeSwapChain();
-	// --- スワップチェーン生成の設定 ---
+	// スワップチェーン
 	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain;
-	// --- WinAppのポインタ ---
+	// WinAppのポインタ
 	WinApp* winApp = nullptr;
 
 	// ===== 深度バッファの生成 =====
 	void InitializeDepthBuffer();
-	// --- 深度バッファリソース設定 ---
+	// 深度バッファリソース
 	Microsoft::WRL::ComPtr<ID3D12Resource> depthStencilResource;
 
-	// ===== 各種ディスクリプタヒープの生成 ===== 
+	// ===== 各種デスクリプタヒープの生成 =====
 	void InitializeDescriptorHeaps();
-	// デスクリプタヒープを生成する関数 
-	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> CreateDescriptorHeap(
-		D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
-	// --- RTV用ディスクリプタヒープ ---
+	// RTV用デスクリプタヒープ
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvDescriptorHeap;
-	// --- SRV用ディスクリプタヒープ ---
+	// SRV用デスクリプタヒープ
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> srvDescriptorHeap;
-	// --- DSV用ディスクリプタヒープ ---
+	// DSV用デスクリプタヒープ
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvDescriptorHeap;
-	// --- 各種デスクリプタサイズ ---
+	// 各種デスクリプタサイズ
 	UINT descriptorSizeRTV = 0;
 	UINT descriptorSizeSRV = 0;
 	UINT descriptorSizeDSV = 0;
 
 	// ===== レンダーターゲットビューの初期化 =====
 	void InitializeRenderTargetView();
-	// --- CPUデスクリプタハンドルを取得する ---
+	// CPUデスクリプタハンドルの取得
 	static D3D12_CPU_DESCRIPTOR_HANDLE GetCPUDescriptorHandle(
 		const Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,
 		UINT descriptorSize, UINT index);
-	// --- GPUデスクリプタハンドルを取得する ---
+	// GPUデスクリプタハンドルの取得
 	static D3D12_GPU_DESCRIPTOR_HANDLE GetGPUDescriptorHandle(
 		const Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,
 		UINT descriptorSize, UINT index);
-	// --- スワップチェーンリソース ---
+	// スワップチェーンリソース
 	std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources;
-	// RTVのハンドルをメンバ変数として保持する
+	// RTVのハンドル
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE, 2> rtvHandles;
 
 	// ===== 深度ステンシルビューの初期化 =====
 	void InitializeDepthStencilView();
 
-	// ==== フェンスの生成 =====
+	// ===== フェンスの生成 =====
 	void InitializeFence();
-	// --- フェンス ---
+	// フェンス
 	Microsoft::WRL::ComPtr<ID3D12Fence> fence;
+	// フェンスの値
 	uint64_t fenceValue = 0;
-	// フェンスイベントをメンバ変数として持たせる
+	// フェンスイベント
 	HANDLE fenceEvent = nullptr;
 
 	// ===== ビューポート矩形の初期化 =====
 	void InitializeViewport();
-	// --- ビューポート矩形 ---
+	// ビューポート矩形
 	D3D12_VIEWPORT viewport{};
 
 	// ===== シザリング矩形の初期化 =====
 	void InitializeScissorRect();
-	// --- シザリング矩形 ---
+	// シザリング矩形
 	D3D12_RECT scissorRect{};
 
 	// ===== DXCコンパイラの生成 =====
 	void InitializeDXCCompiler();
-	// --- DXCコンパイラ関連 ---
+	// DXCコンパイラ関連
 	Microsoft::WRL::ComPtr<IDxcUtils> dxcUtils;
 	Microsoft::WRL::ComPtr<IDxcCompiler3> dxcCompiler;
 	Microsoft::WRL::ComPtr<IDxcIncludeHandler> includeHandler;
@@ -154,11 +160,10 @@ private:
 	// ===== ImGuiの初期化 =====
 	void InitializeImGui();
 
-	// ===== FPS固定初期化 =====
+	// ===== FPS固定の初期化 =====
 	void InitializeFixFPS();
-	// ===== FPS固定更新 =====
+	// FPS固定の更新
 	void UpdateFixFPS();
 	// 記録時間(FPS固定用)
 	std::chrono::steady_clock::time_point reference_;
-
 };

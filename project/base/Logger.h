@@ -1,7 +1,9 @@
 #pragma once
 #include <string>
-#include <fstream> 
+#include <fstream>
 
+// ログ出力
 namespace Logger {
-    void Log(const std::string& message); 
+	// ログを出力する
+	void Log(const std::string& message);
 }
