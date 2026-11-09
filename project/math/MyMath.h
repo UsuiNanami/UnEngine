@@ -59,6 +59,15 @@ struct VertexData {
 	Vector3 normal;   // 法線ベクトル（x, y, z）
 };
 
+// ====================================================
+// Transform変数をまとめる構造体 
+// ==================================================== 
+struct Transform {
+	Vector3 scale;
+	Vector3 rotate;
+	Vector3 translate;
+};
+
 
 
 // 球の表示
