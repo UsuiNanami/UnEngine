@@ -12,7 +12,10 @@
 
 using namespace Microsoft::WRL;
 
-// ===== 初期化処理 =====
+// ===== 静的メンバ変数の定義 =====
+const uint32_t DirectXCommon::kMaxSRVCount = 512;
+
+// ===== 初期化処理 ===== 
 void DirectXCommon::Initialize(WinApp* winApp)
 {
 
@@ -62,7 +65,7 @@ void DirectXCommon::Initialize(WinApp* winApp)
 	InitializeDXCCompiler();
 
 	// ImGuiの初期化
-	InitializeImGui();
+	//InitializeImGui();
 
 }
 
@@ -88,9 +91,11 @@ void DirectXCommon::PreDraw()
 	commandList->ClearRenderTargetView(rtvHandles[backBufferIndex], clearColor, 0, nullptr);
 	// --- 画面全体の深度をクリア ---
 	commandList->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
+	/*
 	// --- SRV用のデスクリプタヒープを指定 ---
 	ID3D12DescriptorHeap* heaps[] = { srvDescriptorHeap.Get() };
 	commandList->SetDescriptorHeaps(1, heaps);
+	*/
 	// --- ビューポートの設定 ---
 	commandList->RSSetViewports(1, &viewport);
 	// --- シザー矩形の設定 ---
@@ -359,15 +364,16 @@ void DirectXCommon::InitializeDescriptorHeaps() {
 	descriptorSizeRTV = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	descriptorSizeSRV = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 	descriptorSizeDSV = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_DSV);
-
-	// --- RTV用のヒープ生成 ---
+	
+	// --- RTV用のヒープ生成 ---　
 	rtvDescriptorHeap = CreateDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE_RTV, 2, false);
 
 	// --- SRV用のヒープ生成 ---
-	srvDescriptorHeap = CreateDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 128, true);
+	srvDescriptorHeap = CreateDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, kMaxSRVCount, true);
 
 	// --- DSV用のヒープ生成 ---
 	dsvDescriptorHeap = CreateDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE_DSV, 1, false);
+
 }
 
 // ==================================================================
@@ -524,6 +530,7 @@ void DirectXCommon::InitializeImGui() {
 		srvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
 		srvDescriptorHeap->GetGPUDescriptorHandleForHeapStart());
 	ImGuiIO& io = ImGui::GetIO();
+	io.Fonts->AddFontFromFileTTF("C:/Windows/Fonts/meiryo.ttc", 18.0f, nullptr, io.Fonts->GetGlyphRangesJapanese());
 	io.Fonts->Build();
 #endif
 }
@@ -533,7 +540,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> DirectXCommon::CompileShader(
 	const std::wstring& filePath,
 	const wchar_t* profile)
 {
-	// HLSLファイルを読む
+	// HLSLファイルを読む　
 	Logger::Log(StringUtility::ConvertString(std::format(L"Begin CompileShader, path:{}, profile:{}\n", filePath, profile)));
 	Microsoft::WRL::ComPtr<IDxcBlobEncoding> shaderSource;
 	HRESULT hr = dxcUtils->LoadFile(filePath.c_str(), nullptr, &shaderSource);

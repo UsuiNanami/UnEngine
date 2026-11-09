@@ -51,7 +51,7 @@ public: // メンバ関数
 	// ===== バッファリソースの生成 =====
 	Microsoft::WRL::ComPtr<ID3D12Resource> CreateBufferResource(size_t sizeInBytes);
 
-	// ===== テクスチャリソースの生成 =====
+	// ===== テクスチャリソースの生成 ===== 
 	Microsoft::WRL::ComPtr<ID3D12Resource> CreateTextureResource(const DirectX::TexMetadata& metadata);
 
 	// ===== テクスチャデータの転送 =====
@@ -62,6 +62,16 @@ public: // メンバ関数
 
 	// ===== テクスチャファイルの読み込み =====
 	static DirectX::ScratchImage LoadTexture(const std::string& filePath);
+
+	// デスクリプタヒープを生成する関数 
+	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> CreateDescriptorHeap(
+		D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
+
+	// 最大SRV数
+	static const uint32_t kMaxSRVCount;
+
+	// スワップチェーンリソースの数を取得
+	size_t GetSwapChainResourcesNum() const { return swapChainResources.size(); }
 
 private:
 	// ===== デバイスの初期化 =====
@@ -94,9 +104,6 @@ private:
 
 	// ===== 各種ディスクリプタヒープの生成 ===== 
 	void InitializeDescriptorHeaps();
-	// デスクリプタヒープを生成する関数 
-	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> CreateDescriptorHeap(
-		D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
 	// --- RTV用ディスクリプタヒープ ---
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvDescriptorHeap;
 	// --- SRV用ディスクリプタヒープ ---

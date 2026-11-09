@@ -13,5 +13,8 @@
     <File Path="TextFile1.txt" />
   </Folder>
   <Project Path="externals/DirectXTex/DirectXTex_Desktop_2022_Win10.vcxproj" Id="371b9fa9-4c90-4ac6-a123-aced756d6c77" />
-  <Project Path="UnEngine.vcxproj" Id="70acfafe-a0b5-41bc-98cf-2b9702a22486" />
+  <Project Path="externals/imguiLib/imguiLib.vcxproj" Id="7ed4cbf9-1e81-485c-ad1b-061f40055f79" />
+  <Project Path="UnEngine.vcxproj" Id="70acfafe-a0b5-41bc-98cf-2b9702a22486">
+    <BuildDependency Project="externals/imguiLib/imguiLib.vcxproj" />
+  </Project>
 </Solution>
